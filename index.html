@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P2P Encrypted Messaging</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>P2P Encrypted Messaging</h1>
+    <p>Secure, local-first communication with public key exchange</p>
+  </header>
+
+  <section id="keySection">
+    <h2>Your Identity</h2>
+    <button id="generateKeys">Generate Key Pair</button>
+    <textarea id="publicKeyDisplay" readonly placeholder="Your public key will appear here"></textarea>
+    <div id="fingerprintDisplay"></div>
+    <div id="qrContainer"></div>
+  </section>
+
+  <section id="peerSection">
+    <h2>Peer Setup</h2>
+    <textarea id="peerKeyInput" placeholder="Paste peer's public key here"></textarea>
+    <button id="savePeerKey">Save Peer Key</button>
+    <div id="peerFingerprintDisplay"></div>
+    <div id="qrScanContainer">
+      <button id="startScan">Scan QR from Camera</button>
+      <div id="qr-reader" style="width: 300px; margin-top: 1rem;"></div>
+    </div>
+  </section>
+
+  <section id="messageSection">
+    <h2>Send Message</h2>
+    <textarea id="messageInput" placeholder="Type your message here"></textarea>
+    <button id="sendMessage">Encrypt & Send</button>
+  </section>
+
+  <section id="inboxSection">
+    <h2>Inbox</h2>
+    <textarea id="incomingMessageInput" placeholder="Paste encrypted message here"></textarea>
+    <button id="decryptMessage">Decrypt</button>
+    <div id="messageCards"></div>
+  </section>
+
+  <section id="webrtcSection">
+    <h2>WebRTC Manual Exchange</h2>
+
+    <div>
+      <button id="createOffer">Create Offer</button>
+      <textarea id="offerOutput" readonly placeholder="Your offer will appear here"></textarea>
+    </div>
+
+    <div>
+      <textarea id="offerInput" placeholder="Paste peer's offer here"></textarea>
+      <button id="receiveOffer">Receive Offer</button>
+    </div>
+
+    <div>
+      <button id="createAnswer">Create Answer</button>
+      <textarea id="answerOutput" readonly placeholder="Your answer will appear here"></textarea>
+    </div>
+
+    <div>
+      <textarea id="answerInput" placeholder="Paste peer's answer here"></textarea>
+      <button id="receiveAnswer">Receive Answer</button>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
